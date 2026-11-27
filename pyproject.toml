@@ -17,6 +17,7 @@ s6y = "s6y.cli:main"
 
 [project.urls]
 Homepage = "https://s6y.io"
+Repository = "https://github.com/dmaust/s6y"
 "For programs" = "https://s6y.io/llms.txt"
 
 [build-system]

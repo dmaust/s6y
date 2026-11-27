@@ -25,12 +25,12 @@ SDK as well.
 
 ## Install
 
-From a clone of this repository:
-
 ```sh
-pip install .            # the command and the library
-pip install ".[mcp]"     # and the MCP server
+pip install "git+https://github.com/dmaust/s6y"                 # the command and the library
+pip install "s6y[mcp] @ git+https://github.com/dmaust/s6y"      # and the MCP server
 ```
+
+or, from a clone, `pip install .` and `pip install ".[mcp]"`.
 
 ## The command
 
