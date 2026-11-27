@@ -1,7 +1,8 @@
 # s6y
 
 Find an SEC filing, read it as text, and link to the exact passage: a command,
-a Python library and an MCP server for [s6y.io](https://s6y.io).
+a Python library and an MCP server for [s6y.io](https://s6y.io), and the format
+of its links for use anywhere.
 
 s6y.io serves the filings companies make with the U.S. Securities and Exchange
 Commission (EDGAR), cleaned up to read well. A link to one of its pages can
@@ -104,6 +105,17 @@ check["found"], check["link"]
 
 `S6yError` is raised when the site cannot answer, with what it said
 (`.detail`) and the HTTP status (`.status`).
+
+## The link format, for your own pages
+
+The links are a small open format, and nothing in them is particular to
+filings: a passage is its position in the document's text with white space
+left out, its length and a checksum, after `#a=`; or the words themselves after
+`#q=`. [docs/links.md](docs/links.md) is the specification.
+`s6y.links` (Python) and [js/passage-links.js](js/passage-links.js) (a
+browser module with no dependencies) implement it, and
+[examples/demo.html](examples/demo.html) shows a page that reads such links,
+highlights the passage, and makes a link to whatever is selected.
 
 ## What it asks of s6y.io
 

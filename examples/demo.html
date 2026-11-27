@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Passage links: a demonstration</title>
+<style>
+  body { max-width: 40rem; margin: 3rem auto; padding: 0 1rem; font: 1.0625rem/1.6 Georgia, serif; }
+  ::highlight(quoted) { background: #ffd24d; color: #000; }
+  #said { font: 0.875rem system-ui, sans-serif; color: #555; }
+  button { font: inherit; }
+</style>
+<p id="said">Select some of the text and press the button, or open this page with
+<a href="#q=in%20the%20company's%20own%20words">#q=in%20the%20company's%20own%20words</a> at its end.</p>
+<p><button id="link" type="button">Copy a link to the selection</button></p>
+<article>
+  <h1>A page of text</h1>
+  <p>A link to a long document is not a citation. The reader lands at the top
+  and has to find the sentence, and has no way to tell whether the document says
+  it at all.</p>
+  <p>A link that carries the passage opens the document at those words,
+  highlighted, in the company’s own words — and if the words are not there, it
+  says so.</p>
+</article>
+<script type="module">
+  import * as links from "../js/passage-links.js";
+
+  const index = links.textIndex(document.querySelector("article"));
+  const said = document.getElementById("said");
+
+  function show() {
+    let passages = links.decode(location.hash).map((p) => links.locate(index.text, p)).filter(Boolean);
+    const asked = links.quoted(location.hash);
+    if (!passages.length && asked.length) {
+      passages = asked.map((one) => links.find(index.text, one.words, one.note)).filter(Boolean);
+      if (passages.length) history.replaceState(null, "", links.encode(passages));
+      else said.textContent = "This page does not have the quoted words.";
+    }
+    links.highlight(index, passages, "quoted");
+    const range = passages.length && links.rangeOf(index, passages[0]);
+    if (range) range.startContainer.parentElement.scrollIntoView({ block: "center" });
+    return passages;
+  }
+
+  document.getElementById("link").addEventListener("click", () => {
+    const selection = getSelection();
+    const passage = selection.rangeCount && links.passageOf(index, selection.getRangeAt(0));
+    if (!passage) return;
+    history.replaceState(null, "", links.encode([passage]));
+    navigator.clipboard?.writeText(location.href);
+    show();
+  });
+  addEventListener("hashchange", show);
+  window.shown = show();
+</script>
+</html>

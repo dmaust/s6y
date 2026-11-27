@@ -26,6 +26,9 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/s6y"]
 
+[tool.hatch.build.targets.sdist]
+include = ["src", "js", "docs", "examples", "tests", "README.md", "LICENSE"]
+
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6", "mcp>=2,<3"]
 
