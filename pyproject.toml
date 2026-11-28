@@ -33,6 +33,7 @@ Homepage = "https://s6y.io"
 Repository = "https://github.com/dmaust/s6y"
 Issues = "https://github.com/dmaust/s6y/issues"
 Documentation = "https://github.com/dmaust/s6y#readme"
+API = "https://s6y.io/developers"
 "For programs" = "https://s6y.io/llms.txt"
 
 [build-system]

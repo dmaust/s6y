@@ -119,8 +119,9 @@ highlights the passage, and makes a link to whatever is selected.
 
 ## What it asks of s6y.io
 
-Five addresses, described at <https://s6y.io/llms.txt> and, for tools, at
-<https://s6y.io/openapi.json>:
+Five addresses, described for people at <https://s6y.io/developers>, with an
+example of each to open, for AI agents at <https://s6y.io/llms.txt>, and for
+tools at <https://s6y.io/openapi.json>:
 
 | | |
 |---|---|
